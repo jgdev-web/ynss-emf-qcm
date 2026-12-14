@@ -49,4 +49,4 @@ python3 tools/test_ui.py
 
 ## Note
 
-The questions are written from the lecture slides and personal notes. Keep the repository **private** if the course material should not be public.
+Unofficial practice material, written from the lecture slides and class notes. It is not endorsed by the course or the professor, and some answers may contain mistakes: when in doubt, trust the slides.

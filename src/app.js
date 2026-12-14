@@ -111,7 +111,7 @@
       '<header class="mast"><div class="mast-text">' +
         '<p class="eyebrow">YNSS · 66396 · EMF part</p>' +
         '<h1 data-focus tabindex="-1">EMF <span>QCM</span> trainer</h1>' +
-        '<p class="lede">' + QUESTIONS.length + ' questions from the POEQ, the slides and your notes. <span class="pstar" aria-hidden="true">★</span> marks the ' + poeqN + ' questions linked to a POEQ. Every test draws a fresh random set, with shuffled options. The real exam: 15 questions, at least 6 correct.</p>' +
+        '<p class="lede">' + QUESTIONS.length + ' questions from the POEQ, the slides and the class notes. <span class="pstar" aria-hidden="true">★</span> marks the ' + poeqN + ' questions linked to a POEQ. Every test draws a fresh random set, with shuffled options. The real exam: 15 questions, at least 6 correct.</p>' +
       '</div><div class="ppi" aria-hidden="true"><div class="sweep"></div><i></i><i></i><i></i><i></i></div></header>' +
 
       '<section class="card"><h2>New test</h2><p class="sub">Pick a length and a mode, then go.</p>' +
@@ -144,7 +144,8 @@
           TOPICS.map(t => '<li><span>' + (/^P/.test(t.id) ? '<span class="pstar" aria-hidden="true">★</span>' : '') + esc(t.label) + '</span><span class="mono">' + (counts[t.id] || 0) + '</span></li>').join('') +
         '</ul><p class="note">' + (QUESTIONS.length - multi) + ' single-answer and ' + multi + ' “select all that apply”. Scoring is all-or-nothing per question.</p></details>' +
         (store.tests.length ? '<p class="note"><button class="btn link" id="reset">Reset my history</button></p>' : '') +
-      '</section>',
+      '</section>' +
+      '<p class="note">Unofficial practice material, written from the course slides and class notes. Answers may contain mistakes: when in doubt, trust the slides.</p>',
       '[data-focus]'
     );
 
