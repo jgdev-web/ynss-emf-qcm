@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YNSS EMF quiz</title>
+<meta name="claude:search" content="A multiple-choice practice quiz for the electromagnetic fields part of a yacht navigation support systems course. It draws 15, 30, 60 or all 90 questions at random from a bank of 90, weighted toward the most exam-relevant topics (POEQ questions are starred), in exam mode (corrections at the end) or learn mode (correction after each question), then scores each topic and lets you retry your mistakes. Styled like a chart table with a radar-sweep motif. Also called a QCM trainer or MCQ revision tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  /* Layout idea: one narrow column read like a chart table; a small PPI radar screen is the only bold element. */
+  --bg:#e9eff2; --surface:#ffffff; --soft:#f2f6f8; --ink:#0d2232; --muted:#516375; --line:#c9d5dc;
+  --accent:#c4480a; --on-accent:#ffffff; --good:#0d7a50; --good-bg:#e0f3ea; --bad:#b3261e; --bad-bg:#fbe8e6;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0a1620; --surface:#10212e; --soft:#0d1b27; --ink:#e7eff5; --muted:#92a6b6; --line:#243848;
+    --accent:#ff8a4c; --on-accent:#1a0c03; --good:#46d19f; --good-bg:#0f2c25; --bad:#ff7a6e; --bad-bg:#33171a;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0a1620; --surface:#10212e; --soft:#0d1b27; --ink:#e7eff5; --muted:#92a6b6; --line:#243848;
+  --accent:#ff8a4c; --on-accent:#1a0c03; --good:#46d19f; --good-bg:#0f2c25; --bad:#ff7a6e; --bad-bg:#33171a;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 56px}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* masthead */
+.mast{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px 0 20px}
+.mast-text{flex:1 1 240px;min-width:0}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+h1{font-size:clamp(38px,9vw,60px);line-height:.92;text-transform:uppercase;letter-spacing:.01em}
+h1 span{color:var(--accent)}
+.lede{margin:12px 0 0;color:var(--muted);max-width:46ch}
+.ppi{position:relative;width:112px;height:112px;margin:0 auto;border-radius:50%;flex:none;overflow:hidden;
+  background:repeating-radial-gradient(circle at 50% 50%,transparent 0 21px,rgba(130,200,255,.2) 21px 22px),#0b2030;
+  box-shadow:0 0 0 3px var(--line)}
+.ppi::before,.ppi::after{content:"";position:absolute;background:rgba(130,200,255,.2)}
+.ppi::before{left:50%;top:0;bottom:0;width:1px}
+.ppi::after{top:50%;left:0;right:0;height:1px}
+.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,138,76,0) 0 290deg,rgba(255,138,76,.6) 360deg);animation:spin 6s linear infinite}
+.ppi i{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffb88a;box-shadow:0 0 6px #ff8a4c}
+.ppi i:nth-child(2){left:62%;top:26%}.ppi i:nth-child(3){left:30%;top:60%}.ppi i:nth-child(4){left:70%;top:72%}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* cards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;margin:0 0 16px}
+.card h2{font-size:26px;line-height:1.1;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+fieldset{border:0;margin:0 0 18px;padding:0;min-width:0}
+legend{padding:0;margin:0 0 8px;font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.pick{position:relative;display:block;flex:1 1 150px;border:1px solid var(--line);border-radius:8px;background:var(--soft);padding:10px 14px;cursor:pointer;min-height:48px}
+.pick input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.pick b{display:block;font-weight:600}
+.pick small{display:block;color:var(--muted);font-size:13px;line-height:1.3}
+.pick.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--surface)}
+.pick:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.pick.off{opacity:.55;cursor:not-allowed}
+.btn{appearance:none;border:1px solid transparent;border-radius:8px;padding:12px 22px;min-height:46px;font-weight:600;cursor:pointer;background:var(--accent);color:var(--on-accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover:not(:disabled){border-color:var(--ink)}
+.btn.link{background:none;border:0;padding:6px 0;min-height:0;color:var(--muted);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 4px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--soft)}
+.stat .n{font:500 24px/1.1 var(--mono);display:block}
+.stat .l{font-size:13px;color:var(--muted);line-height:1.3}
+.note{font-size:13px;color:var(--muted);margin:12px 0 0}
+details.topics summary{cursor:pointer;font-weight:600;padding:4px 0}
+.tl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.tl li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0;font-size:15px}
+
+/* quiz */
+.qbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
+.qbar .pos{font:500 14px/1 var(--mono)}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:0 0 16px}
+.prog span{display:block;height:100%;background:var(--accent);transition:width .25s}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.chip{font:500 12px/1 var(--mono);letter-spacing:.04em;padding:6px 9px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+.chip.type{border-color:var(--ink);color:var(--ink)}
+.chip.type.multi{background:var(--ink);color:var(--surface)}
+.chip.star{border-color:var(--accent);color:var(--accent);font-weight:600}
+.pstar{color:var(--accent);margin-right:4px;flex:none}
+.qtext,.card h2.qtext{font:500 20px/1.4 var(--body);margin:0 0 16px;outline:none}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.opt{position:relative;display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);cursor:pointer}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.key{display:grid;place-items:center;width:26px;height:26px;border:1px solid var(--muted);font:500 13px/1 var(--mono);color:var(--muted);border-radius:50%}
+.k-m .key{border-radius:4px}
+.opt.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.opt.sel .key{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.opt.ok{border-color:var(--good);background:var(--good-bg);cursor:default}
+.opt.ok .key{background:var(--good);border-color:var(--good);color:var(--surface)}
+.opt.no{border-color:var(--bad);background:var(--bad-bg);cursor:default}
+.opt.no .key{background:var(--bad);border-color:var(--bad);color:var(--surface)}
+.opt.miss{border:1px dashed var(--good);cursor:default}
+.opt.neutral{cursor:default}
+.otxt{min-width:0;overflow-wrap:anywhere}
+.why{display:block;margin-top:6px;font-size:14px;line-height:1.45;color:var(--muted)}
+.tag{font-weight:600;color:var(--ink)}
+.ok .tag,.miss .tag{color:var(--good)}.no .tag{color:var(--bad)}
+.src{font:500 12px/1.4 var(--mono);color:var(--muted);margin:12px 0 0}
+.actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0 0}
+
+/* results */
+.score{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.ring{position:relative;width:150px;height:150px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .big{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:500 34px/1 var(--mono)}
+.ring .big small{display:block;font:500 12px/1.4 var(--body);color:var(--muted);margin-top:4px}
+.verdict{font:700 26px/1.1 var(--display);margin:0 0 6px}
+.verdict.up{color:var(--good)}.verdict.down{color:var(--bad)}
+.bars{display:grid;gap:12px;margin:12px 0 0}
+.bar .top{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin:0 0 4px}
+.bar .track{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar .fill{display:block;height:100%;background:var(--good)}
+.bar.weak .fill{background:var(--bad)}
+.bar.mid .fill{background:var(--accent)}
+details.rev{border:1px solid var(--line);border-radius:8px;background:var(--surface);margin:0 0 8px}
+details.rev>summary{cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:baseline;list-style:none}
+details.rev>summary::-webkit-details-marker{display:none}
+details.rev .st{font:700 13px/1 var(--mono);flex:none;width:18px}
+details.rev .st.c{color:var(--good)}details.rev .st.w{color:var(--bad)}details.rev .st.s{color:var(--muted)}
+details.rev .body{padding:0 14px 14px}
+details.rev .qtext{font-size:17px}
+details.rev>summary>span:last-child{min-width:0;overflow-wrap:anywhere}
+@media (max-width:480px){.stats{grid-template-columns:1fr 1fr 1fr}.stat .n{font-size:20px}.card{padding:16px}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<script>
+const TOPICS = [
+  { id: "P1", label: "P1 · Dispersion & materials" },
+  { id: "P2-4", label: "P2–P4 · Plane waves & polarization" },
+  { id: "P5", label: "P5 · Speed & wavelength" },
+  { id: "P6", label: "P6 · Antennas by system" },
+  { id: "P7-8", label: "P7–P8 · Matching: ρ and VSWR" },
+  { id: "P9-12", label: "P9–P12 · Atmospheric propagation" },
+  { id: "P13", label: "P13 · AIS & VHF" },
+  { id: "P14", label: "P14 · Radar & resolution" },
+  { id: "P15-16", label: "P15–P16 · Radar reflector & RACON" },
+  { id: "P17-20", label: "P17–P20 · SART & EPIRB" },
+  { id: "X-WAVE", label: "Extra · EM waves & far field (L1–L2)" },
+  { id: "X-MAT", label: "Extra · Materials & Ohm’s law (L1)" },
+  { id: "X-ANT", label: "Extra · Antenna parameters (L2–L3)" },
+  { id: "X-COAX", label: "Extra · Coaxial cables & waveguides (L4)" },
+  { id: "X-SPEC", label: "Extra · Spectrum & radar bands" },
+  { id: "X-RAD", label: "Extra · Radar equation & displays (L6)" },
+  { id: "X-GM", label: "Extra · Maritime radio, DSC & GMDSS (L5, L7)" },
+  { id: "X-SAT", label: "Extra · INMARSAT, TV & GNSS" },
+  { id: "X-SYS", label: "Extra · AtoN, DTV, Wi-Fi & NMEA" }
+];
+
+const QUESTIONS = [
+  /* ---------- P1 ---------- */
+  { id: 1, t: "P1", k: "s",
+    q: "In electromagnetics, what does **dispersion** of a material mean?",
+    o: ["ε, μ and/or σ may change with the frequency of the applied field",
+        "The material absorbs all the energy of the wave",
+        "The power density falls as 1/r² while the wave spreads out",
+        "E and H travel at different speeds inside the material"],
+    a: [0],
+    e: ["Right. Dispersion means the material properties depend on frequency.",
+        "That describes an absorber, not dispersion.",
+        "That is geometric spreading of the power density (L3-53), unrelated to the material.",
+        "In a plane wave E and H travel together at the same speed v (L2-39)."],
+    s: "L1-26" },
+
+  { id: 2, t: "P1", k: "s",
+    q: "Plastic has εr ≈ 3. With ε0 ≈ 8.85×10⁻¹² F/m, its permittivity ε is about:",
+    o: ["2.7×10⁻¹¹ F/m", "3×10⁻¹² F/m", "3 F/m", "3.8×10⁻⁶ H/m"],
+    a: [0],
+    e: ["Right. εr = ε/ε0, so ε = 3 × 8.85×10⁻¹² ≈ 2.7×10⁻¹¹ F/m.",
+        "That divides ε0 by 3. With εr > 1, ε is larger than ε0.",
+        "εr is dimensionless (≈ 3). In F/m, ε is tiny.",
+        "That is a magnetic quantity (3·μ0, in H/m), not a permittivity."],
+    s: "L1-22/23" },
+
+  { id: 3, t: "P1", k: "m",
+    q: "Which quantity–unit pairings are correct?",
+    o: ["E (electric field) → V/m",
+        "H (magnetic field) → A/m",
+        "B (magnetic induction) → C/m²",
+        "σ (electric conductivity) → S/m",
+        "ε (permittivity) → H/m"],
+    a: [0, 1, 3],
+    e: ["True. E is in V/m.",
+        "True. H is in A/m.",
+        "False. B is in tesla (T). C/m² is the unit of D, the electric induction.",
+        "True. σ is in siemens per metre.",
+        "False. ε is in F/m. The quantity in H/m is μ."],
+    s: "L1-9, L1-18, L1-25" },
+
+  /* ---------- P2-P4 ---------- */
+  { id: 4, t: "P2-4", k: "s",
+    q: "By definition, the **polarization** of a plane wave is the direction of:",
+    o: ["the electric field vector E",
+        "the magnetic field vector H",
+        "the propagation direction",
+        "the plane of the wavefront"],
+    a: [0],
+    e: ["Right. By convention, the polarization is the direction of E.",
+        "Classic trap: it is E, not H.",
+        "The propagation direction is perpendicular to both E and H.",
+        "The wavefront is a surface of constant phase, not a field direction."],
+    s: "L2-32" },
+
+  { id: 5, t: "P2-4", k: "m",
+    q: "Which statements about a uniform plane wave are correct?",
+    o: ["E and H are perpendicular to each other and to the propagation direction",
+        "E and H are parallel and oscillate in phase",
+        "The wavefront is a plane",
+        "In vacuum, E0/H0 = η0 ≈ 377 Ω",
+        "The polarization is the direction of H"],
+    a: [0, 2, 3],
+    e: ["True. E ⊥ H ⊥ propagation direction (it follows from Maxwell's equations).",
+        "False. They are perpendicular.",
+        "True. The surface of constant phase is a plane.",
+        "True. H0 = E0/η, with η0 ≈ 377 Ω in vacuum.",
+        "False. Polarization follows E, not H."],
+    s: "L2-38/39" },
+
+  { id: 6, t: "P2-4", k: "s",
+    q: "In vacuum, a plane wave has E0 = 37.7 V/m. What is the magnetic field amplitude H0? (η0 ≈ 377 Ω)",
+    o: ["0.1 A/m", "1.4×10⁴ A/m", "10 A/m", "0.01 A/m"],
+    a: [0],
+    e: ["Right. H0 = E0/η0 = 37.7/377 = 0.1 A/m.",
+        "That multiplies E0 by η. The relation is H0 = E0/η.",
+        "That is η/E0, upside down.",
+        "Power-of-ten slip: 37.7/377 is 0.1, not 0.01."],
+    s: "L2-38/39" },
+
+  { id: 7, t: "P2-4", k: "s",
+    q: "What is the polarization of GNSS signals (GPS, GLONASS, Galileo)?",
+    o: ["Right-hand circular (RHCP)", "Linear vertical", "Linear horizontal", "Left-hand circular (LHCP)"],
+    a: [0],
+    e: ["Right. All three systems use RHCP. GPS is the course's example of circular polarization.",
+        "Linear polarization is the simple case seen in the plane-wave derivation, not GNSS.",
+        "Same: GNSS is not linearly polarized.",
+        "Left-handed is the mirror case. GNSS uses right-handed."],
+    s: "L2-40, L5-115" },
+
+  /* ---------- P5 ---------- */
+  { id: 8, t: "P5", k: "s",
+    q: "Inside the human body, assume ε = 49·ε0 and μ = μ0. What is the propagation speed of an EM wave?",
+    o: ["v0/7 ≈ 4.3×10⁷ m/s",
+        "v0/49 ≈ 6.1×10⁶ m/s",
+        "7·v0 ≈ 2.1×10⁹ m/s",
+        "v0 ≈ 3×10⁸ m/s, as in air"],
+    a: [0],
+    e: ["Right. v = 1/√(με) = v0/√49 = v0/7.",
+        "That divides by 49. v is proportional to 1/√ε, not 1/ε.",
+        "A wave cannot go faster than v0 in a medium with ε > ε0.",
+        "The speed depends on the medium. It is ≈ v0 only in vacuum or air."],
+    s: "L2-35/36" },
+
+  { id: 9, t: "P5", k: "s",
+    q: "A 9 GHz radar wave (λ ≈ 3.3 cm in vacuum) crosses a plastic radome with εr = 4 and μr = 1. What is its wavelength inside the plastic?",
+    o: ["≈ 1.7 cm", "≈ 6.7 cm", "≈ 0.8 cm", "≈ 3.3 cm (unchanged)"],
+    a: [0],
+    e: ["Right. v = v0/√4 = v0/2 and f is unchanged, so λ = v/f ≈ 3.3/2 ≈ 1.7 cm.",
+        "That doubles it. The wave slows down, so λ shrinks.",
+        "That divides by 4. You need √4 = 2.",
+        "f stays the same but v drops, so λ = v/f changes."],
+    s: "L2-36" },
+
+  { id: 10, t: "P5", k: "s",
+    q: "Which vacuum frequency corresponds to λ ≈ 3.3 cm (the X-band marine radar)?",
+    o: ["9 GHz", "900 MHz", "90 GHz", "9 MHz"],
+    a: [0],
+    e: ["Right. f = v0/λ = 3×10⁸ / 0.033 ≈ 9×10⁹ Hz.",
+        "900 MHz gives λ ≈ 33 cm.",
+        "90 GHz gives λ ≈ 3.3 mm.",
+        "9 MHz gives λ ≈ 33 m."],
+    s: "L2-37" },
+
+  { id: 11, t: "P5", k: "m",
+    q: "About the propagation speed v = 1/√(με), which statements are correct?",
+    o: ["In vacuum, v0 ≈ 3×10⁸ m/s (the speed of light)",
+        "In air, v is practically equal to v0",
+        "In a medium with εr > 1 and μr = 1, v is lower than v0",
+        "v is proportional to ε",
+        "v depends on the amplitude E0 of the wave"],
+    a: [0, 1, 2],
+    e: ["True.",
+        "True. Air behaves almost like vacuum.",
+        "True. v = v0/√εr.",
+        "False. v is proportional to 1/√ε.",
+        "False. v depends on the medium, not on the amplitude."],
+    s: "L2-35/36" },
+
+  /* ---------- P6 ---------- */
+  { id: 12, t: "P6", k: "s",
+    q: "Which antenna is typically used on a yacht for satellite TV and broadband internet?",
+    o: ["Parabolic dish (e.g. Cassegrain) on a stabilised pedestal, under a radome",
+        "Dipole",
+        "Quad helix",
+        "Wire monopole, 5–10 m long"],
+    a: [0],
+    e: ["Right. Dishes with servo motors keep pointing at the satellite.",
+        "Dipoles are used for Wi-Fi and VHF, not satellite TV.",
+        "The quad helix is the INMARSAT-C and GNSS type.",
+        "Long wire monopoles are MF/HF radio antennas."],
+    s: "L7-163/164" },
+
+  { id: 13, t: "P6", k: "m",
+    q: "Which system–antenna pairings are correct?",
+    o: ["GNSS receiver → patch or quad helix",
+        "INMARSAT-C terminal → quad helix",
+        "Marine radar → slotted waveguide (or patch array)",
+        "VHF marine radio → parabolic dish",
+        "EPIRB 406 MHz transmission → dipole"],
+    a: [0, 1, 2],
+    e: ["True. Choke-ring antennas are used for high precision.",
+        "True. Fixed, a single quadrifilar helix under a radome.",
+        "True. Slotted waveguide, e.g. X band at 9.375 GHz.",
+        "False. VHF radio uses monopoles, dipoles or collinear antennas.",
+        "False. The EPIRB transmits through a UHF monopole."],
+    s: "L5-116/117, L7-161, L6-128, L3-60" },
+
+  { id: 14, t: "P6", k: "s",
+    q: "Which pair describes the two antennas of an EPIRB?",
+    o: ["UHF monopole (406 MHz) to transmit, UHF patch (≈ 1.5 GHz) to receive the GNSS position",
+        "UHF patch (406 MHz) to transmit, UHF monopole (≈ 1.5 GHz) to receive the GNSS position",
+        "Dipole (156 MHz) to transmit on AIS, parabolic dish to reach COSPAS-SARSAT",
+        "Quad helix (406 MHz) to transmit, slotted waveguide to receive GNSS"],
+    a: [0],
+    e: ["Right. Monopole for the COSPAS-SARSAT distress transmission, patch for GNSS reception.",
+        "The two roles are swapped.",
+        "The EPIRB is neither an AIS device nor a dish system.",
+        "A slotted waveguide is a radar antenna."],
+    s: "L7-153" },
+
+  /* ---------- P7-P8 ---------- */
+  { id: 15, t: "P7-8", k: "s",
+    q: "Which condition gives **no reflections** at the antenna port?",
+    o: ["Zin = Zc (ρ = 0)", "Zin = 0 (short circuit)", "Zin → ∞ (open circuit)", "Zin = 2·Zc"],
+    a: [0],
+    e: ["Right. ρ = (Zin − Zc)/(Zin + Zc) = 0 when Zin = Zc.",
+        "Short circuit: ρ = −1, total reflection.",
+        "Open circuit: ρ = +1, total reflection.",
+        "ρ = (2Zc − Zc)/(3Zc) = 1/3, a partial reflection."],
+    s: "L3-63" },
+
+  { id: 16, t: "P7-8", k: "s",
+    q: "A line with Zc = 50 Ω feeds an antenna with Zin = 25 Ω. What is the VSWR?",
+    o: ["2", "0.5", "3", "1"],
+    a: [0],
+    e: ["Right. ρ = (25 − 50)/(25 + 50) = −1/3. VSWR = (1 + |ρ|)/(1 − |ρ|) = (4/3)/(2/3) = 2.",
+        "VSWR is always ≥ 1.",
+        "VSWR = 3 needs |ρ| = 0.5 (for example 150 Ω on a 50 Ω line).",
+        "VSWR = 1 only if Zin = Zc."],
+    s: "L3-63/64" },
+
+  { id: 17, t: "P7-8", k: "s",
+    q: "A measurement gives VSWR = 2 at the antenna port. What is |ρ|?",
+    o: ["0.33", "0.5", "0.67", "2"],
+    a: [0],
+    e: ["Right. |ρ| = (VSWR − 1)/(VSWR + 1) = 1/3. This inverts VSWR = (1 + |ρ|)/(1 − |ρ|).",
+        "That is 1/VSWR, not the formula.",
+        "That is VSWR/(VSWR + 1), a wrong rearrangement.",
+        "|ρ| can never exceed 1."],
+    s: "L3-64" },
+
+  { id: 18, t: "P7-8", k: "m",
+    q: "About matching and VSWR, which statements are correct?",
+    o: ["VSWR is always ≥ 1",
+        "The operating band is the frequency range where the VSWR is low (typically below 2:1 or 1.5:1)",
+        "Antennas are conventionally designed for Zin = 50 Ω or 75 Ω",
+        "VSWR = 1 means total reflection",
+        "A VSWR of 0 means perfect matching"],
+    a: [0, 1, 2],
+    e: ["True. VSWR = (1 + |ρ|)/(1 − |ρ|) ≥ 1.",
+        "True.",
+        "True.",
+        "False. VSWR = 1 means no reflection (ρ = 0). Total reflection gives VSWR → ∞.",
+        "False. The best possible value is 1, and 0 cannot occur."],
+    s: "L3-62/64" },
+
+  { id: 19, t: "P7-8", k: "s",
+    q: "Why are reflections at the antenna port a problem?",
+    o: ["The reflected power does not reach the antenna and may damage the transmitter",
+        "They increase the gain of the antenna",
+        "They rotate the polarization of the radiated wave",
+        "They lower the operating frequency"],
+    a: [0],
+    e: ["Right. The reflected power is lost for radiation and may damage the transmitter.",
+        "Reflections do not change the gain.",
+        "Polarization is set by the antenna structure, not by the mismatch.",
+        "The frequency is set by the source, not by the mismatch."],
+    s: "L3-63" },
+
+  /* ---------- P9-P12 ---------- */
+  { id: 20, t: "P9-12", k: "s",
+    q: "Which propagation mode dominates in the **HF** band (3–30 MHz)?",
+    o: ["Sky wave", "Surface wave", "Line of sight", "Guided propagation in cables"],
+    a: [0],
+    e: ["Right. Ionospheric refraction brings the wave back at very long distances.",
+        "The surface wave dominates only up to about 3 MHz (LF and MF).",
+        "Line of sight dominates from VHF (30 MHz) upward.",
+        "Guided propagation concerns cables and waveguides, not atmospheric modes."],
+    s: "L4-82, L4-89" },
+
+  { id: 21, t: "P9-12", k: "m",
+    q: "Which band → dominant propagation mode pairings are correct?",
+    o: ["MF → surface wave",
+        "HF → sky wave",
+        "VHF → line of sight",
+        "SHF → surface wave",
+        "LF → sky wave"],
+    a: [0, 1, 2],
+    e: ["True. Surface wave dominates in LF and MF, up to 3 MHz.",
+        "True. HF is the long-range band.",
+        "True. VHF and above are line of sight (30–50 nmi at VHF).",
+        "False. SHF is used for satellite links and radar.",
+        "False. LF is dominated by the surface wave."],
+    s: "L4-81/82/84/89" },
+
+  { id: 22, t: "P9-12", k: "m",
+    q: "About the **surface wave**, which statements are correct?",
+    o: ["It dominates up to about 3 MHz (LF and MF)",
+        "Its attenuation is lower over sea water than over dry soil",
+        "It dominates in the HF band",
+        "Between 2 and 3 MHz there is a transition region where sky waves begin to dominate",
+        "Its range is longer than that of the sky wave (~2000 nmi)"],
+    a: [0, 1, 3],
+    e: ["True.",
+        "True. A higher surface conductivity, such as sea water, means lower attenuation.",
+        "False. HF belongs to the sky wave.",
+        "True.",
+        "False. The sky wave reaches farther (~2000 nmi or more)."],
+    s: "L4-81/82" },
+
+  { id: 23, t: "P9-12", k: "s",
+    q: "A shore antenna is 25 m high and the yacht antenna is 4 m high. With D = 4122·(√ht + √hr) (D in m, heights in m), the maximum line-of-sight distance is:",
+    o: ["28.9 km", "22.2 km", "119.5 km", "20.6 km"],
+    a: [0],
+    e: ["Right. 4122 × (5 + 2) = 28,854 m ≈ 28.9 km.",
+        "That is 4122·√(25 + 4). The square root applies to each height separately.",
+        "That drops the square roots: 4122·(25 + 4).",
+        "That is the transmitter term only (4122·5). The receiver's horizon adds to it."],
+    s: "L4-85/86" },
+
+  { id: 24, t: "P9-12", k: "s",
+    q: "Why is the radio horizon usually about 15% longer than the optical horizon?",
+    o: ["Changes of the refractive index of the troposphere bend the wave downward (modelled with k = 4/3)",
+        "The ionosphere reflects the wave back to the Earth",
+        "Sea water absorbs less than air",
+        "It is not longer: the radio horizon is shorter because of absorption"],
+    a: [0],
+    e: ["Right. The bending is why the equivalent Earth radius is k·a with k = 4/3.",
+        "Ionospheric reflection is the sky-wave mechanism (HF). It does not act at VHF and above.",
+        "Not a cause given in the course.",
+        "The radio/radar horizon is more extended than the optical one."],
+    s: "L4-84/85" },
+
+  { id: 25, t: "P9-12", k: "m",
+    q: "About atmospheric attenuation, which statements are correct?",
+    o: ["Above 3 GHz, heavy rain strongly affects propagation",
+        "Above 15 GHz, attenuation by water vapour, oxygen and other gases is significant",
+        "There are absorption peaks due to the interaction between EM waves and molecules (for example 22.2 GHz)",
+        "Atmospheric attenuation is negligible at every microwave frequency",
+        "HF is the band most affected by heavy rain"],
+    a: [0, 1, 2],
+    e: ["True.", "True.", "True.",
+        "False. It is significant above 3 GHz (rain) and above 15 GHz (gases).",
+        "False. Rain matters at microwave frequencies, far above HF."],
+    s: "L4-87" },
+
+  { id: 26, t: "P9-12", k: "s",
+    q: "Which HF frequencies are typically used at **night**?",
+    o: ["4–6 MHz", "12–16 MHz", "156–162 MHz", "518 kHz"],
+    a: [0],
+    e: ["Right. Night: 4–6 MHz.",
+        "That is the daytime range. HF depends on sunlight.",
+        "That is the VHF marine band (line of sight).",
+        "That is the international NAVTEX frequency (MF)."],
+    s: "L5-100" },
+
+  { id: 27, t: "P9-12", k: "s",
+    q: "In which radio-frequency band is the 406 MHz EPIRB signal?",
+    o: ["UHF", "VHF", "SHF", "HF"],
+    a: [0],
+    e: ["Right. UHF covers 300 MHz–3 GHz.",
+        "VHF covers 30–300 MHz.",
+        "SHF covers 3–30 GHz.",
+        "HF covers 3–30 MHz."],
+    s: "L4-70, L7-152" },
+
+  /* ---------- P13 ---------- */
+  { id: 28, t: "P13", k: "s",
+    q: "Which pair of frequencies does AIS use?",
+    o: ["161.975 MHz and 162.025 MHz",
+        "156.525 MHz and 156.8 MHz",
+        "406.0 MHz and 406.1 MHz",
+        "518 kHz and 490 kHz"],
+    a: [0],
+    e: ["Right. Channels 87B/88B, in the marine VHF band.",
+        "That is DSC (channel 70) and the voice distress channel 16.",
+        "That is the EPIRB COSPAS-SARSAT band.",
+        "That is NAVTEX."],
+    s: "L5-94/106" },
+
+  { id: 29, t: "P13", k: "m",
+    q: "About AIS, which statements are correct?",
+    o: ["Class A uses SO-TDMA and Class B uses CS-TDMA",
+        "It exchanges identity (for example MMSI), position and navigation data",
+        "It transmits every 2–10 s depending on speed, and every 3 min if the vessel is anchored",
+        "AIS operates in the HF band",
+        "DSC (156.525 MHz) is mandatory for Class B and optional for Class A"],
+    a: [0, 1, 2],
+    e: ["True.", "True.", "True.",
+        "False. AIS is in the VHF band.",
+        "False. It is reversed: required for Class A, optional for Class B."],
+    s: "L5-106" },
+
+  { id: 30, t: "P13", k: "s",
+    q: "How can a yacht use a single VHF antenna for both the VHF radio (with DSC) and the AIS transponder?",
+    o: ["With a splitter",
+        "By using a 75 Ω cable instead of 50 Ω",
+        "It is not possible: AIS needs an HF antenna",
+        "By raising the transmit power"],
+    a: [0],
+    e: ["Right. The slide shows a single antenna with a splitter.",
+        "The cable impedance does not allow sharing.",
+        "AIS is VHF, not HF.",
+        "Power does not solve the sharing problem."],
+    s: "L5-108" },
+
+  /* ---------- P14 ---------- */
+  { id: 31, t: "P14", k: "s",
+    q: "A pulse radar receives an echo 100 µs after transmitting the pulse. How far is the target? (v0 = 3×10⁸ m/s)",
+    o: ["15 km", "30 km", "1.5 km", "150 km"],
+    a: [0],
+    e: ["Right. R = v0·tr/2 = 3×10⁸ × 100×10⁻⁶ / 2 = 15 km.",
+        "You forgot the ½. The echo travels out and back.",
+        "Decimal slip: 100 µs = 10⁻⁴ s.",
+        "Decimal slip, and the ½ is missing too."],
+    s: "L6-123" },
+
+  { id: 32, t: "P14", k: "s",
+    q: "A radar must separate two targets 30 m apart in range. What is the longest pulse duration τ that works? (v0 = 3×10⁸ m/s)",
+    o: ["0.2 µs", "0.1 µs", "0.4 µs", "2 µs"],
+    a: [0],
+    e: ["Right. ΔRmin = v0·τ/2 ≤ 30 m, so τ ≤ 2·30/(3×10⁸) = 0.2 µs.",
+        "That is ΔR/v0: the factor 2 is missing.",
+        "τ = 0.4 µs gives ΔRmin = 60 m, too coarse.",
+        "τ = 2 µs gives ΔRmin = 300 m."],
+    s: "L6-126" },
+
+  { id: 33, t: "P14", k: "s",
+    q: "Which radar parameter mainly sets the **range resolution**?",
+    o: ["Pulse duration τ",
+        "Horizontal half-power beamwidth",
+        "Pulse repetition frequency",
+        "Antenna rotation speed"],
+    a: [0],
+    e: ["Right. ΔRmin = v0·τ/2.",
+        "That sets the azimuth resolution.",
+        "The PRF sets how often pulses are sent, not how well targets are separated.",
+        "Rotation speed does not set the resolution."],
+    s: "L6-126" },
+
+  { id: 34, t: "P14", k: "s",
+    q: "Which radar parameter mainly sets the **azimuth resolution**?",
+    o: ["Horizontal HPBW (radiation pattern)",
+        "Pulse duration τ",
+        "Peak transmitted power",
+        "Pulse repetition frequency"],
+    a: [0],
+    e: ["Right. A narrower horizontal beam separates targets closer in azimuth.",
+        "That sets the range resolution.",
+        "Peak power affects the maximum range, not the resolution.",
+        "The PRF does not set the azimuth resolution."],
+    s: "L6-124" },
+
+  { id: 35, t: "P14", k: "m",
+    q: "About a pulse radar, which statements are correct?",
+    o: ["R = v0·tr/2, where tr is the round-trip time",
+        "Two targets are resolved if their echoes do not overlap (tR2 − tR1 ≥ τ)",
+        "A shorter pulse gives a smaller ΔRmin, i.e. a finer range resolution",
+        "A higher PRF improves the range resolution",
+        "A radar is a passive device: it only listens"],
+    a: [0, 1, 2],
+    e: ["True.", "True.", "True.",
+        "False. The range resolution depends on τ.",
+        "False. A radar is an active device: it radiates energy and detects the echo."],
+    s: "L6-120/123/125/126" },
+
+  { id: 36, t: "P14", k: "s",
+    q: "What does a PPI (Plan Position Indicator) radar display show?",
+    o: ["A polar picture of targets in range and azimuth, with your own yacht at the centre",
+        "A graph of echo amplitude against frequency",
+        "A side view of targets with altitude and range",
+        "A list of AIS targets only"],
+    a: [0],
+    e: ["Right. The picture is updated as the antenna (or its beam) rotates.",
+        "That is not what a PPI shows.",
+        "A PPI is a plan view, not a side view.",
+        "A PPI can overlay AIS, but its basic content is the radar echoes."],
+    s: "L6-124, L6-131" },
+
+  /* ---------- P15-P16 ---------- */
+  { id: 37, t: "P15-16", k: "m",
+    q: "About radar reflectors, which statements are correct?",
+    o: ["It is a passive device",
+        "It is typically a corner reflector (diamond-shaped metal object), sometimes inside a plastic radome",
+        "It makes the yacht more visible on the radar of nearby ships",
+        "It needs a battery to amplify the radar signal",
+        "A larger radar cross section σ gives a weaker echo"],
+    a: [0, 1, 2],
+    e: ["True. It does not transmit anything.",
+        "True.",
+        "True. It reflects microwave signals back toward the source from almost any direction.",
+        "False. It is passive: no power supply, no amplification.",
+        "False. A bigger σ gives a stronger echo."],
+    s: "L7-145, L6-137" },
+
+  { id: 38, t: "P15-16", k: "s",
+    q: "According to the course, radar reflectors are required for yacht navigation beyond:",
+    o: ["12 nmi from the coast", "3 nmi from the coast", "6 nmi from the coast", "50 nmi from the coast"],
+    a: [0],
+    e: ["Right. The slide table also shows the reflector as mandatory for the 50 nmi and unlimited categories.",
+        "Not the threshold given.",
+        "Not the threshold given (6 nmi appears for VHF radio on yachts over 24 m).",
+        "50 nmi is a category boundary in the table, not the reflector threshold."],
+    s: "L7-145, L5-93" },
+
+  { id: 39, t: "P15-16", k: "m",
+    q: "About a RACON, which statements are correct?",
+    o: ["It is associated with a fixed navigational mark",
+        "When triggered by a radar, it returns a distinctive signal giving range, bearing and identification",
+        "It usually operates in the X-band (9320–9500 MHz), and most also in the S-band (2920–3100 MHz)",
+        "It is a passive corner reflector",
+        "It is carried by a vessel in distress"],
+    a: [0, 1, 2],
+    e: ["True. For example a lighthouse or a buoy.",
+        "True. The signal appears on the PPI of the triggering radar.",
+        "True.",
+        "False. A RACON is active. The passive device is the radar reflector.",
+        "False. That describes the SART."],
+    s: "L7-146" },
+
+  /* ---------- P17-P20 ---------- */
+  { id: 40, t: "P17-20", k: "m",
+    q: "About the standard (radar-based) SART, which statements are correct?",
+    o: ["It is triggered by the beam of a 9 GHz radar",
+        "It produces a line of 12 dots on the radar display",
+        "It answers with a series of pulses at different frequencies",
+        "It also works with S-band (3 GHz) radars",
+        "It transmits a 406 MHz message to satellites"],
+    a: [0, 1, 2],
+    e: ["True. It only works if it intercepts a 9 GHz radar beam.",
+        "True.",
+        "True.",
+        "False. It needs a 9 GHz (X-band) radar.",
+        "False. That is the EPIRB."],
+    s: "L7-147" },
+
+  { id: 41, t: "P17-20", k: "s",
+    q: "Which statement about the two kinds of SART is correct?",
+    o: ["The standard SART is radar-based (9 GHz). The AIS-SART is AIS-based (VHF).",
+        "Both kinds are radar-based and need a 9 GHz radar to be triggered",
+        "Both kinds are AIS-based and appear only on AIS monitors",
+        "The AIS-SART needs a 9 GHz radar beam to be triggered, the standard SART does not"],
+    a: [0],
+    e: ["Right. Standard SART: 9 GHz radar and 12 dots. AIS-SART: AIS Class A standard with a built-in GNSS receiver.",
+        "The AIS-SART is not triggered by a radar.",
+        "The standard SART shows dots on a radar display.",
+        "It is the other way round."],
+    s: "L7-147/156" },
+
+  { id: 42, t: "P17-20", k: "s",
+    q: "How does an AIS-SART report its position?",
+    o: ["Every minute, as a series of eight identical position messages (four on each AIS frequency)",
+        "As a line of 12 dots on the rescuers' radar",
+        "At 406 MHz, to COSPAS-SARSAT satellites",
+        "Once every 3 minutes, on VHF channel 16"],
+    a: [0],
+    e: ["Right. It uses the AIS Class A standard, with position and time from a built-in GNSS receiver.",
+        "That is the radar SART.",
+        "That is the EPIRB.",
+        "The 3-minute interval is the AIS rate of an anchored vessel, and channel 16 is not an AIS channel."],
+    s: "L7-156" },
+
+  { id: 43, t: "P17-20", k: "m",
+    q: "About the EPIRB, which statements are correct?",
+    o: ["It works at 406 MHz with the COSPAS-SARSAT polar-orbiting satellites",
+        "With GPS, the location is about 100 m accurate, against about 5 km without",
+        "A 121.5 MHz homing signal helps rescue forces find the beacon",
+        "It lets the crew talk to the rescue centre by voice",
+        "Category I activation is manual"],
+    a: [0, 1, 2],
+    e: ["True.",
+        "True. GPS-enabled EPIRBs localize faster and more accurately.",
+        "True. It is sent with 25 mW power.",
+        "False. It is a one-way distress beacon.",
+        "False. Category I is automatic (hydrostatic release). Category II is manual."],
+    s: "L7-152/154" },
+
+  { id: 44, t: "P17-20", k: "s",
+    q: "Is an EPIRB suitable for communication with rescuers?",
+    o: ["No. It is a one-way distress and location beacon. The 121.5 MHz signal only guides rescuers.",
+        "Yes, by voice on 121.5 MHz",
+        "Yes, through a voice link via COSPAS-SARSAT",
+        "Yes, through its GNSS patch antenna"],
+    a: [0],
+    e: ["Right. It transmits a distress message (country, beacon ID, vessel ID, GPS position) and nothing comes back.",
+        "121.5 MHz is a homing signal, not a voice channel.",
+        "COSPAS-SARSAT relays the distress message, not a voice link.",
+        "The patch antenna only receives the GNSS position."],
+    s: "L7-152/154" },
+
+  { id: 45, t: "P17-20", k: "s",
+    q: "Which statement about EPIRB activation is correct?",
+    o: ["Category I is automatic (hydrostatic release when submerged). Category II is manual.",
+        "Category I is manual. Category II is automatic.",
+        "Both categories are manual. The hydrostatic release belongs to the SART.",
+        "Category I uses 121.5 MHz only. Category II uses 406 MHz."],
+    a: [0],
+    e: ["Right. Automatic EPIRBs sit in water-sensing containers that deploy them.",
+        "It is reversed.",
+        "The hydrostatic release unit is part of the EPIRB container.",
+        "Both categories transmit at 406 MHz, with 121.5 MHz as homing."],
+    s: "L7-154" },
+
+  { id: 46, t: "P17-20", k: "s",
+    q: "Which device is a one-way distress beacon whose 406 MHz signal is relayed by satellites to ground rescue coordination centres?",
+    o: ["EPIRB", "Standard SART", "RACON", "AIS-SART"],
+    a: [0],
+    e: ["Right. The EPIRB uses the COSPAS-SARSAT system.",
+        "The SART answers the radar of nearby ships. There is no satellite link.",
+        "A RACON sits on a fixed navigational mark and answers radars.",
+        "The AIS-SART is received on AIS monitors (VHF)."],
+    s: "L7-152" },
+
+  /* ---------- Extra: antenna parameters ---------- */
+  { id: 47, t: "X-ANT", k: "s",
+    q: "At r = 20 m (far field), an antenna fed with Pin = 2 W produces a maximum power density of 0.8 W/m². What is its gain?",
+    o: ["≈ 33 dBi", "≈ 22 dBi", "≈ 20 dBi", "≈ 36 dBi"],
+    a: [0],
+    e: ["Right. p_iso = 2/(4π·20²) ≈ 3.98×10⁻⁴ W/m², so G = 0.8/3.98×10⁻⁴ ≈ 2010, i.e. 10·log10(2010) ≈ 33 dBi.",
+        "That forgets the 4π in p_iso (G = 160).",
+        "That uses r instead of r² in p_iso (G ≈ 100).",
+        "That is the EIRP in dBW (G·Pin ≈ 4000 W), a different quantity."],
+    s: "L3-54/55" },
+
+  { id: 48, t: "X-ANT", k: "s",
+    q: "An antenna with a gain of 20 dBi is fed with Pin = 5 W. Its EIRP is:",
+    o: ["500 W (≈ 27 dBW)", "100 W", "5000 W", "0.05 W"],
+    a: [0],
+    e: ["Right. G = 10^(20/10) = 100 and EIRP = G·Pin = 500 W ≈ 27 dBW.",
+        "100 is the gain alone, not the EIRP.",
+        "20 dB is ×100, not ×1000.",
+        "That divides by G instead of multiplying."],
+    s: "L3-56" },
+
+  { id: 49, t: "X-ANT", k: "s",
+    q: "What is the **half-power beamwidth (HPBW)** of an antenna?",
+    o: ["The angle between the two directions in the main lobe where the power density is half of the maximum (D = 0.5)",
+        "The angle between the first nulls on either side of the main lobe",
+        "The angle that contains half of all the lobes (main and side)",
+        "The angle where the gain equals 0 dBi"],
+    a: [0],
+    e: ["Right.",
+        "That is the null-to-null width, a different measure.",
+        "Not a definition used in the course.",
+        "0 dBi is the gain of an isotropic antenna, unrelated to the beamwidth."],
+    s: "L2-52" },
+
+  { id: 50, t: "X-ANT", k: "s",
+    q: "An antenna of size d = 3 m works at 150 MHz (λ = 2 m). The far field starts where r ≥ 10λ, r ≥ 10d and r ≥ 2d²/λ all hold. What is the limit?",
+    o: ["30 m", "20 m", "9 m", "3 m"],
+    a: [0],
+    e: ["Right. 10λ = 20 m, 10d = 30 m, 2d²/λ = 9 m. The most restrictive is 30 m.",
+        "That is the 10λ condition only.",
+        "That is the 2d²/λ condition only.",
+        "d itself is not a condition."],
+    s: "L2-46/47/48" },
+
+  { id: 51, t: "X-ANT", k: "s",
+    q: "A parabolic dish of diameter d = 0.5 m works at 10 GHz. Using α ≈ λ/d, its HPBW is about:",
+    o: ["0.06 rad ≈ 3.4°", "0.03 rad ≈ 1.7°", "0.6 rad ≈ 34°", "0.015 rad ≈ 0.9°"],
+    a: [0],
+    e: ["Right. λ = 3 cm, so α ≈ 0.03/0.5 = 0.06 rad ≈ 3.4°.",
+        "That is the slide's d = 1 m case. Halving d doubles α.",
+        "Decimal slip.",
+        "Wrong direction: a smaller dish gives a wider beam."],
+    s: "L3-61" },
+
+  { id: 52, t: "X-ANT", k: "m",
+    q: "About antenna parameters, which statements are correct?",
+    o: ["An ideal isotropic antenna radiates uniformly in all directions and does not exist in practice",
+        "A dipole is omnidirectional: isotropic in one plane only",
+        "The radiation pattern D(θ,φ) can exceed 1 in some directions",
+        "The effective area of a receiving antenna is Aeff = Gλ²/4π",
+        "Active receiving antennas can normally also be used for transmission"],
+    a: [0, 1, 3],
+    e: ["True.", "True.",
+        "False. D is normalized: D = 1 in the direction of maximum radiation, D ≤ 1 elsewhere.",
+        "True.",
+        "False. The internal amplifier means that active receiving antennas typically cannot transmit."],
+    s: "L2-51/53, L3-66/67" },
+
+  /* ---------- Extra: radar equation ---------- */
+  { id: 53, t: "X-RAD", k: "s",
+    q: "In the radar equation, the echo power received from a target at range R varies as:",
+    o: ["1/R⁴", "1/R²", "1/R", "1/R³"],
+    a: [0],
+    e: ["Right. The spreading is 1/R² on the way out and 1/R² again on the way back.",
+        "That would be a one-way link.",
+        "Not the radar equation.",
+        "Not the radar equation."],
+    s: "L6-138" },
+
+  { id: 54, t: "X-RAD", k: "s",
+    q: "All else equal, the radar cross section σ of a target is multiplied by 16. The maximum radar range Rmax is multiplied by:",
+    o: ["2", "4", "16", "1.4"],
+    a: [0],
+    e: ["Right. Rmax ∝ σ^¼, and 16^¼ = 2.",
+        "That would need σ × 256.",
+        "Rmax is not proportional to σ.",
+        "That is √2, a wrong root."],
+    s: "L6-139" },
+
+  { id: 55, t: "X-RAD", k: "m",
+    q: "Which of these influence the radar cross section σ of a target?",
+    o: ["Its shape", "Its orientation",
+        "The frequency and polarization of the incident radiation",
+        "Its distance R from the radar",
+        "The peak output power of the radar"],
+    a: [0, 1, 2],
+    e: ["True. σ depends on size and shape.", "True.", "True.",
+        "False. The range appears separately in the equation.",
+        "False. The power is a property of the radar, not of the target."],
+    s: "L6-137" },
+
+  /* ---------- Extra: DSC, GMDSS, NAVTEX ---------- */
+  /* ---------- Extra: materials (L1) ---------- */
+  { id: 61, t: "X-MAT", k: "s",
+    q: "Why do we need **constitutive equations** in addition to Maxwell’s equations?",
+    o: ["The field vectors (E, H, D, B: 12 scalar unknowns) outnumber the independent Maxwell equations (6), so we need material-dependent relations such as D = εE and B = μH",
+        "Because Maxwell’s equations are valid only in vacuum",
+        "Because they give the direction of the force that the field exerts on a charge",
+        "Because Maxwell’s equations link the field vectors to each other but never to the sources"],
+    a: [0],
+    e: ["Right. 4 vectors = 12 scalar unknowns against only 6 independent scalar equations: the material relations close the system.",
+        "Maxwell’s equations hold in any medium. What changes with the material is ε, μ and σ.",
+        "That is the Lorentz force F = qE, a separate relation.",
+        "Maxwell’s equations are exactly the relations between the field vectors and their sources (ρ, J)."],
+    s: "L1-17/18" },
+
+  { id: 63, t: "X-MAT", k: "m",
+    q: "About electric conductivity σ, which statements are correct?",
+    o: ["An ideal dielectric has σ = 0 S/m",
+        "A perfect electric conductor is an ideal material with σ → ∞",
+        "Ohm’s law J = σE holds for many materials but is not a general law",
+        "Aluminium (σ ≈ 3.6×10⁷ S/m) conducts better than copper (σ ≈ 5.9×10⁷ S/m)",
+        "In a good dielectric, σ is high"],
+    a: [0, 1, 2],
+    e: ["True.",
+        "True.",
+        "True. The slide stresses that it is not a general law.",
+        "False. Copper has the higher σ (5.9×10⁷ against 3.6×10⁷ S/m), so copper conducts better.",
+        "False. A good dielectric has a small σ. A good conductor has a high σ."],
+    s: "L1-25/26" },
+
+  /* ---------- Extra: antennas (L3) ---------- */
+  { id: 65, t: "X-ANT", k: "s",
+    q: "Most maritime radio antennas are monopoles. A monopole is:",
+    o: ["One half of a dipole over a ground plane (typically the sea), with h ≈ 0.25λ",
+        "A dipole folded twice to double its gain",
+        "A flat metal patch over a ground plane",
+        "A parabolic dish with a single feed"],
+    a: [0],
+    e: ["Right. At 150 MHz (λ = 2 m) the slide’s example monopole has h = 0.5 m ≈ 0.25λ.",
+        "Not a definition used in the course.",
+        "That describes a patch antenna.",
+        "That is a parabolic dish antenna."],
+    s: "L3-59" },
+
+  { id: 66, t: "X-ANT", k: "s",
+    q: "Which statement about **active** receiving antennas is correct?",
+    o: ["They contain a low-noise amplifier powered by DC (typically 5, 12 or 24 V), through the signal cable or a separate plug",
+        "They need no power supply: their gain comes only from a larger effective area",
+        "They are normally also used for transmission, since the amplifier works in both directions",
+        "They are meant for high-power signals, where an amplifier would be useless"],
+    a: [0],
+    e: ["Right. They are adopted where low-power signals must be received (for example DTV antennas).",
+        "That describes a passive antenna. An active antenna has an internal amplifier and needs external power.",
+        "The slide says the opposite: because of the amplifier, antennas built for reception typically cannot be used for transmission.",
+        "They are used for low-power signals."],
+    s: "L3-67, L7-167" },
+
+  { id: 67, t: "X-ANT", k: "s",
+    q: "A receiving antenna has a gain of 20 dBi at 10 GHz (λ = 3 cm). Its effective area Aeff = Gλ²/4π is about:",
+    o: ["7.2×10⁻³ m² (≈ 72 cm²)", "9×10⁻² m²", "0.24 m²", "1.4×10⁻³ m²"],
+    a: [0],
+    e: ["Right. G = 10^(20/10) = 100, so Aeff = 100 × (0.03)² / (4π) ≈ 7.2×10⁻³ m².",
+        "That forgets the 4π (100 × 9×10⁻⁴).",
+        "That uses λ instead of λ² (100 × 0.03 / 4π).",
+        "That plugs the gain in dB (20) instead of its linear value (100)."],
+    s: "L3-66" },
+
+  /* ---------- Extra: coaxial cables (L4) ---------- */
+  { id: 73, t: "X-COAX", k: "s",
+    q: "Transmission lines (e.g., coaxial cables) versus waveguides: which statement is correct?",
+    o: ["A waveguide is a single hollow conductor for high-power microwave signals (e.g., radar) and has a cutoff frequency. A coaxial cable has more than one conductor, serves low and medium power and has no cutoff frequency",
+        "A coaxial cable has a cutoff frequency (minimum frequency for propagation), while a waveguide propagates from 0 Hz",
+        "A waveguide has two conductors, a coaxial cable is a single hollow tube",
+        "Both have a cutoff frequency, so both are used only at microwave frequencies"],
+    a: [0],
+    e: ["Right. The cutoff frequency was stressed orally in class (L4 notes), it is not on the slide.",
+        "Reversed: it is the waveguide that has a cutoff frequency. In a transmission line the propagation starts from 0 Hz.",
+        "Reversed: a waveguide is a single hollow conductor, a coaxial cable has more than one conductor.",
+        "A coaxial cable works from 0 Hz up to microwave frequencies. Only the waveguide has a cutoff."],
+    s: "L4-72, L4 notes p.19" },
+
+  { id: 74, t: "X-SPEC", k: "s",
+    q: "To which radio-frequency band does 1.5 GHz (for example the INMARSAT L-band) belong?",
+    o: ["UHF (300 MHz–3 GHz)", "SHF (3–30 GHz)", "VHF (30–300 MHz)", "EHF (30–300 GHz)"],
+    a: [0],
+    e: ["Right.",
+        "SHF starts at 3 GHz.",
+        "VHF stops at 300 MHz.",
+        "EHF starts at 30 GHz."],
+    s: "L4-70, L7-160" },
+
+  { id: 75, t: "X-SPEC", k: "m",
+    q: "About radar frequencies, which statements are correct?",
+    o: ["Maritime radars typically operate around 9 GHz (X band)",
+        "In general, long range is achieved at lower frequencies",
+        "High frequencies are used when accurate range and angle measurements are needed (wide bandwidth, narrow beams)",
+        "In general, long range is easier at high frequencies because of lower atmospheric absorption",
+        "Maritime radars typically operate in the VHF band"],
+    a: [0, 1, 2],
+    e: ["True.",
+        "True. At low frequencies, high-power transmitters and antennas are easier to build.",
+        "True.",
+        "False. Atmospheric absorption and other propagation constraints limit the range at high frequencies.",
+        "False. VHF is 30–300 MHz. Marine radars work around 9 GHz, in the SHF band."],
+    s: "L7-144, L6-128" },
+
+  /* ---------- Extra: radar (L6) ---------- */
+  { id: 76, t: "X-RAD", k: "s",
+    q: "Which statement about marine radar antennas is correct?",
+    o: ["Their horizontal and vertical HPBW differ (e.g., 1.8° horizontal and 25° vertical for a slotted waveguide at 9.375 GHz)",
+        "Their beam is a cone with the same HPBW in every plane",
+        "They must rotate: fixed radome radars do not exist",
+        "They should be mounted low on the yacht, to limit wind load"],
+    a: [0],
+    e: ["Right. The narrow horizontal beam gives the azimuth resolution.",
+        "No: horizontal and vertical beamwidths differ.",
+        "They can rotate or sit in a fixed radome (often with a rotating element inside).",
+        "They should be placed close to the top of the yacht, to avoid interference and adverse health effects of the significant transmitted power."],
+    s: "L6-128/130" },
+
+  { id: 78, t: "X-RAD", k: "s",
+    q: "The radar range equation of the course, Rmax = [Aeff·Pin·G·σ / ((4π)²·Pmin)]^¼, is deliberately simplified. Compared with a real radar, it:",
+    o: ["Overestimates the range, because only the principal factors are modelled",
+        "Underestimates the range, because it ignores the antenna gain",
+        "Gives the exact range, because it uses the real Pmin",
+        "Overestimates the range only above 9 GHz"],
+    a: [0],
+    e: ["Right. The slide says that the simplification leads to an overestimation of the radar range.",
+        "The equation includes the gain G. The error goes in the opposite direction.",
+        "Pmin (receiver sensitivity) is a technological constraint, but many other factors (losses, environment) are neglected.",
+        "Nothing in the course ties the overestimate to a frequency."],
+    s: "L6-135/139" },
+
+  /* ---------- Extra: maritime radio (L5) ---------- */
+  { id: 79, t: "X-GM", k: "s",
+    q: "What is MF radio (300 kHz–3 MHz) used for onboard, according to the course?",
+    o: ["Medium and high distance communications, beyond the reach of VHF, with SSB modulation",
+        "Short-range ship-to-ship voice only (about 40 nmi)",
+        "Satellite communications through INMARSAT",
+        "Target detection with pulse radar"],
+    a: [0],
+    e: ["Right. The MF band also hosts AM radio and NAVTEX.",
+        "That is the VHF range.",
+        "INMARSAT works in the L-band (~1.5 GHz).",
+        "Marine radars work around 9 GHz."],
+    s: "L5-99" },
+
+  { id: 80, t: "X-GM", k: "m",
+    q: "About onboard MF/HF antennas, which statements are correct?",
+    o: ["They are usually wire monopoles",
+        "They are physically much shorter (5–10 m) than the wavelength (hundreds of metres)",
+        "A metal plate in contact with the water lets the sea act as ground plane",
+        "An antenna tuner (coupling circuit) automatically tunes the antenna to the operating frequency and is recommended",
+        "Their length is about half a wavelength, i.e. hundreds of metres"],
+    a: [0, 1, 2, 3],
+    e: ["True.",
+        "True. They are electrically small, hence the need for a tuner.",
+        "True.",
+        "True.",
+        "False. They are much shorter than the wavelength (5–10 m against hundreds of metres)."],
+    s: "L5-102" },
+
+  { id: 83, t: "X-SAT", k: "m",
+    q: "About INMARSAT, which statements are correct?",
+    o: ["The L-band (~1.5 GHz) is used for safety, low-bandwidth communications",
+        "INMARSAT-C is a low-speed digital telex service used in the GMDSS, mostly in Sea Area A3",
+        "INMARSAT-C antennas are usually fixed and contain a single quadrifilar helix",
+        "Advanced L-band services (e.g., voice calls) need a tracking system (servo motors) to keep a stable link",
+        "The Ka-band (~20 GHz) is used for safety, low-bandwidth communications"],
+    a: [0, 1, 2, 3],
+    e: ["True.",
+        "True.",
+        "True. A quad helix under a radome.",
+        "True. The dome may also include GPS receivers.",
+        "False. The Ka-band is for global broadband data services (the S-band, ~3 GHz, serves in-flight broadband in Europe)."],
+    s: "L7-160/161/162" },
+
+  { id: 85, t: "X-SAT", k: "m",
+    q: "About GNSS, which statements are correct?",
+    o: ["GPS uses CDMA and right-hand circular polarization (bands L1/L2)",
+        "GLONASS uses FDMA and right-hand circular polarization (bands G1/G2)",
+        "Choke-ring antennas (10–40 cm) improve the rejection of multipath, for high-precision localization",
+        "Galileo uses FDMA",
+        "GNSS signals are vertically linearly polarized"],
+    a: [0, 1, 2],
+    e: ["True.",
+        "True.",
+        "True.",
+        "False. Galileo (bands E1/E5) uses CDMA, like GPS. Only GLONASS uses FDMA.",
+        "False. All three systems use RHCP."],
+    s: "L5-115/117" },
+
+  /* ---------- Extra: other onboard systems ---------- */
+  { id: 87, t: "X-SYS", k: "m",
+    q: "Which AIS aids-to-navigation (AtoN) pairings are correct?",
+    o: ["Physical AtoN → an AIS transponder is placed on the critical point (e.g., a buoy)",
+        "Virtual AtoN → the message is sent from a remote location (e.g., a base station), useful to mark new dangers or wrecks",
+        "Synthetic AtoN → a physical aid exists without transponder, so the message is broadcast from a base station",
+        "Virtual AtoN → a buoy carrying its own AIS transponder",
+        "Synthetic AtoN → no physical aid exists at all"],
+    a: [0, 1, 2],
+    e: ["True.",
+        "True.",
+        "True.",
+        "False. That is the physical AtoN. Virtual means no device at the location.",
+        "False. In the synthetic case the physical aid exists, it just has no transponder."],
+    s: "L5-114" },
+
+  { id: 90, t: "X-GM", k: "s",
+    q: "A ship sails in GMDSS Sea Area A2. Besides EPIRB, SART and NAVTEX, which radio equipment does the course list?",
+    o: ["MF and VHF radio with DSC",
+        "VHF radio with DSC only",
+        "HF with DSC or an INMARSAT terminal, plus MF and VHF radio with DSC",
+        "HF, MF and VHF radio with DSC"],
+    a: [0],
+    e: ["Right. A2 adds the MF radio to the A1 equipment.",
+        "That is Sea Area A1.",
+        "That is Sea Area A3.",
+        "That is Sea Area A4."],
+    s: "L7-151" },
+
+  /* ---------- Added from the handwritten notes (Dec 2026) ---------- */
+  { id: 91, t: "P5", k: "s",
+    q: "A Wi-Fi router transmits at 2.45 GHz. What is the wavelength in air? (v0 = 3×10⁸ m/s)",
+    o: ["≈ 0.12 m (12 cm)", "≈ 1.2 m", "≈ 1.2 cm", "≈ 8.2 m"],
+    a: [0],
+    e: ["Right. λ = v0/f = 3×10⁸ / 2.45×10⁹ ≈ 0.122 m. This is one of the three worked examples of Lesson 2 (VHF 2 m, Wi-Fi 0.122 m, radar 0.032 m).",
+        "Decimal slip: that is the wavelength at 245 MHz.",
+        "Decimal slip the other way: that is the wavelength at 24.5 GHz.",
+        "That is f/v0 upside down, which is not even a length."],
+    s: "L2 notes p.6" },
+
+  { id: 92, t: "X-WAVE", k: "m",
+    q: "Which assumptions lead to the simple plane-wave solution of Maxwell’s equations studied in Lesson 2?",
+    o: ["An infinite and homogeneous background medium (free space)",
+        "An ideal dielectric propagation medium (σ = 0 S/m, e.g., vacuum)",
+        "Sources, external to the domain, with time-harmonic (sinusoidal) variation",
+        "A perfect electric conductor (σ → ∞) as propagation medium",
+        "Sources that do not vary with time"],
+    a: [0, 1, 2],
+    e: ["True.",
+        "True.",
+        "True.",
+        "False. The medium is an ideal dielectric, with σ = 0.",
+        "False. Time-independent sources give static fields. Waves need time-varying (here sinusoidal) sources."],
+    s: "L2 notes p.5" },
+
+  { id: 93, t: "P2-4", k: "s",
+    q: "Which statement about types of polarization is correct?",
+    o: ["Linear: the direction of E does not change in time (e.g., radio). Circular or elliptical: E rotates during propagation (e.g., GPS)",
+        "Linear: E rotates during propagation. Circular: the direction of E is fixed",
+        "The polarization of a wave is defined by the direction of H",
+        "Elliptical polarization is used by GNSS signals only"],
+    a: [0],
+    e: ["Right.",
+        "Reversed.",
+        "By definition, polarization is the direction of the E vector (not H).",
+        "Elliptical is the general case of a rotating E (circular is a special case). It is not tied to GNSS, which uses RHCP."],
+    s: "L2 notes p.7, L2-40" },
+
+  { id: 94, t: "P17-20", k: "s",
+    q: "Why is carrying only a SART (or an AIS-SART) not enough for safety?",
+    o: ["They only help if a ship (or an AIS receiver) is close to the life raft. With nobody nearby, only the EPIRB reaches the rescuers through satellites",
+        "Their signals can only be received through COSPAS-SARSAT satellites",
+        "They cannot be activated manually, so they would not work in an emergency",
+        "The EPIRB is the only device the IMO certifies for life rafts"],
+    a: [0],
+    e: ["Right. SART and AIS-SART rely on nearby receivers (line of sight). The EPIRB sends a one-way 406 MHz message relayed by satellites to the rescue centres.",
+        "No: the SART answers the radar of nearby ships, and the AIS-SART is received on AIS monitors. COSPAS-SARSAT is the EPIRB’s system.",
+        "The AIS-SART can be activated manually or automatically.",
+        "Not a statement of the course."],
+    s: "L7 notes p.36, L7-147/152/156" },
+
+  { id: 95, t: "P17-20", k: "m",
+    q: "Which EPIRB frequency → function pairings are correct?",
+    o: ["406–406.1 MHz (UHF) → distress message to the COSPAS-SARSAT satellites",
+        "≈ 1563–1587 MHz (L1) → GPS signal received by the EPIRB to know its position",
+        "121.5 MHz (VHF) → homing signal to guide the rescue forces",
+        "121.5 MHz → distress message to the satellites",
+        "406 MHz → homing signal, with 25 mW power"],
+    a: [0, 1, 2],
+    e: ["True.",
+        "True. This is the reason for the GPS patch antenna.",
+        "True.",
+        "False. The satellite message is sent at 406 MHz. 121.5 MHz is the homing signal.",
+        "False. 406 MHz carries the distress message (5 W). The 25 mW homing signal is at 121.5 MHz."],
+    s: "L7 notes p.32/33, L7-153/154" },
+
+  { id: 96, t: "P17-20", k: "m",
+    q: "Which information does the 406 MHz EPIRB distress message carry?",
+    o: ["The registered country",
+        "A 15-digit hexadecimal beacon ID",
+        "The identity of the vessel in distress",
+        "The GPS position (when the EPIRB is equipped for it)",
+        "A voice message from the crew"],
+    a: [0, 1, 2, 3],
+    e: ["True.",
+        "True.",
+        "True.",
+        "True. A GPS-equipped EPIRB gives about 100 m accuracy instead of about 5 km.",
+        "False. The EPIRB is a one-way distress beacon, not a communication device."],
+    s: "L7 notes p.33, L7-154" },
+
+  /* ---------- Extra: antennas ---------- */
+  { id: 97, t: "X-WAVE", k: "s",
+    q: "A radar antenna of size d = 0.4 m works at 9.4 GHz (λ = 3 cm). Where does the far-field region start?",
+    o: ["≈ 10.7 m", "≈ 4 m", "≈ 0.3 m", "≈ 0.4 m"],
+    a: [0],
+    e: ["Right. 10λ = 0.3 m, 10d = 4 m, 2d²/λ = 2 × 0.4² / 0.03 ≈ 10.7 m. The most restrictive condition is the limit. This is the worked example of Lesson 2.",
+        "That is the 10d condition only.",
+        "That is the 10λ condition only.",
+        "d itself is not a far-field condition."],
+    s: "L2 notes p.9, L2-46/48" },
+
+  /* ---------- Extra: spectrum, radar ---------- */
+  { id: 99, t: "X-SPEC", k: "m",
+    q: "Which radar band → frequency range pairings are correct (course notes)?",
+    o: ["X band: 8–12 GHz (the marine radar of the course, ≈ 9 GHz)",
+        "S band: 2–4 GHz",
+        "C band: 4–8 GHz",
+        "Ku band: 18–26 GHz",
+        "L band: 4–8 GHz"],
+    a: [0, 1, 2],
+    e: ["True.",
+        "True.",
+        "True.",
+        "False. Ku is 12–18 GHz (the K band starts at 18 GHz).",
+        "False. The L band is 1–2 GHz. 4–8 GHz is the C band."],
+    s: "L4 notes p.18, L4-70" },
+
+  { id: 100, t: "X-RAD", k: "m",
+    q: "About the derivation of the radar range equation, which statements are correct?",
+    o: ["The target is assumed to be in the direction of maximum radiation of the antenna",
+        "The power re-radiated by the target (Prt = pt·σ) is assumed to be radiated isotropically",
+        "The target is detected if Pout ≥ Pmin (minimum detectable power of the receiver)",
+        "σ, the radar cross section, can be tuned by the radar designer",
+        "The received power decreases as 1/R²"],
+    a: [0, 1, 2],
+    e: ["True.",
+        "True. Then pr = Prt/(4πR²).",
+        "True. This gives the condition on R and then Rmax.",
+        "False. σ is a property of the target: the designer cannot control it.",
+        "False. It decreases as 1/R⁴ (1/R² on the way out and 1/R² on the way back)."],
+    s: "L6 notes p.28/29, L6-136/139" },
+
+  { id: 101, t: "X-RAD", k: "s",
+    q: "What is **clutter** on a radar display?",
+    o: ["Unwanted echoes, for example from rain or sea waves, which some radars can remove",
+        "The shadow zone behind a large target",
+        "The time between two transmitted pulses",
+        "The echo returned by a RACON"],
+    a: [0],
+    e: ["Right. On the radar you can see targets due to rain or the sea, and some radars let you remove this clutter.",
+        "Not what clutter means.",
+        "That is the pulse repetition period Tp = 1/fp.",
+        "A RACON answer is a wanted signal giving range, bearing and identification."],
+    s: "L6 notes p.27" },
+
+  { id: 102, t: "X-RAD", k: "s",
+    q: "What creates the echo received by a pulse radar?",
+    o: ["The portion of the wave scattered back toward the radar by the target (backscattering)",
+        "The portion of the wave transmitted through the target",
+        "The portion of the wave absorbed by the target",
+        "A reflection of the wave on the ionosphere"],
+    a: [0],
+    e: ["Right. Scattering includes refraction, reflection, absorption and transmission, and the backscattered portion reaches the radar.",
+        "The transmitted portion goes on through the target. It is not received by the radar.",
+        "The absorbed portion is lost as heat in the target.",
+        "Radars work in line of sight (SHF): the ionosphere plays no role."],
+    s: "L6 notes p.26, L6-122" },
+
+  /* ---------- Extra: mandatory systems, radio, GMDSS ---------- */
+  { id: 103, t: "X-SYS", k: "m",
+    q: "A private yacht sails 30 nmi from the coast (more than 12 nmi, less than 50 nmi). Which equipment is mandatory according to the course?",
+    o: ["VHF radio", "GPS", "Radar reflector", "EPIRB", "AIS transponder"],
+    a: [0, 1, 2],
+    e: ["True.",
+        "True.",
+        "True.",
+        "False. The EPIRB is mandatory only for navigation without limits.",
+        "False. AIS is required on charter yachts above 300 GT, not in this table for private yachts."],
+    s: "L5 notes p.22, L5-93" },
+
+  { id: 104, t: "X-SYS", k: "s",
+    q: "Which equipment is mandatory on a private yacht sailing without limits, but **not** when it stays within 50 nmi of the coast?",
+    o: ["EPIRB", "VHF radio", "GPS", "Radar reflector"],
+    a: [0],
+    e: ["Right. The EPIRB is required only for navigation without limits.",
+        "The VHF radio is mandatory in every category (below 6 nmi only if the yacht is longer than 24 m).",
+        "GPS is mandatory both without limits and below 50 nmi.",
+        "The radar reflector is mandatory both without limits and below 50 nmi."],
+    s: "L5 notes p.22, L5-93" },
+
+  { id: 105, t: "X-SYS", k: "s",
+    q: "A private yacht stays within 6 nmi of the coast. When is a VHF radio mandatory?",
+    o: ["Only if the yacht is longer than 24 m",
+        "Always",
+        "Never",
+        "Only if the yacht also carries an EPIRB"],
+    a: [0],
+    e: ["Right. In the table the 6 nmi column carries a footnote: mandatory when the yacht length is more than 24 m.",
+        "Not below 6 nmi: the footnote limits it to yachts over 24 m.",
+        "It is required in the larger categories and, below 6 nmi, for yachts over 24 m.",
+        "The EPIRB is required only without limits and has no link with this footnote."],
+    s: "L5 notes p.22, L5-93" },
+
+  { id: 106, t: "X-GM", k: "s",
+    q: "In radio communications, what is a **duplex** link?",
+    o: ["Communication in both directions at the same time (e.g., a phone)",
+        "Communication in one direction at a time",
+        "A link that uses two antennas",
+        "A link that works on exactly two channels"],
+    a: [0],
+    e: ["Right.",
+        "That is simplex.",
+        "Not the definition: duplex is about the direction and timing of the communication.",
+        "Not the definition."],
+    s: "L5 notes p.23, L5-95" },
+
+  { id: 107, t: "X-GM", k: "s",
+    q: "What is Digital Selective Calling (DSC) used for?",
+    o: ["Sending short digital messages to establish the initial contact between radio stations, in MF, HF and VHF (for example a distress alert)",
+        "Making voice calls on the DSC frequencies",
+        "Sending radar images between ships",
+        "Receiving navigational warnings by radio telex"],
+    a: [0],
+    e: ["Right. Each DSC call is a packet of digitized information with one of four priorities: Distress, Urgency, Safety, Routine.",
+        "False: voice transmission is prohibited on the DSC distress frequencies.",
+        "DSC does not carry images.",
+        "That describes NAVTEX."],
+    s: "L5 notes p.23, L5-95/96" },
+
+  { id: 109, t: "X-GM", k: "m",
+    q: "About NAVTEX, which statements are correct?",
+    o: ["The international service uses the MF band and radio telex (NBDP)",
+        "The world sea is divided into 21 NAVAREAs, each responsible for sending marine safety information to ships",
+        "Stations follow a time schedule, with fixed time slots for each station",
+        "The international service transmits on 490 kHz",
+        "NAVTEX is a VHF voice service"],
+    a: [0, 1, 2],
+    e: ["True.",
+        "True.",
+        "True.",
+        "False. The international frequency is 518 kHz. 490 kHz and 4209.5 kHz are local.",
+        "False. It is an MF radio-telex service, not a voice one."],
+    s: "L7 notes p.34, L7-157/158/159" },
+
+  { id: 110, t: "X-GM", k: "s",
+    q: "For which ships is the GMDSS mandatory?",
+    o: ["International cargo vessels over 300 GT and passenger/charter ships. Some of its services are mandatory or recommended for private yachts",
+        "All ships, whatever their size, with the complete equipment",
+        "Only private yachts sailing without limits",
+        "Only vessels sailing in Sea Area A1"],
+    a: [0],
+    e: ["Right. NAVTEX, EPIRB, DSC, VHF radio, SART and AIS are the services concerned for private yachts.",
+        "Not the rule given in the course.",
+        "It is not limited to private yachts.",
+        "Sea Areas define the equipment, not who must carry the GMDSS."],
+    s: "L7 notes p.31, L7-148" },
+
+  { id: 111, t: "X-SAT", k: "s",
+    q: "What is the problem of **multipath** for a GNSS receiver on a yacht?",
+    o: ["Besides the direct signal, reflected copies (for example from the sea or the yacht) also arrive and may give a wrong position",
+        "The satellites transmit on several paths, which doubles the accuracy",
+        "Multipath turns the circular polarization into a linear one",
+        "It only occurs with choke-ring antennas"],
+    a: [0],
+    e: ["Right. A choke-ring antenna is built to reject multipath, for high-precision localization.",
+        "Multipath degrades the position, it does not improve it.",
+        "Not an effect described in the course. GNSS signals are RHCP.",
+        "It is the choke-ring antenna that improves the rejection of multipath."],
+    s: "L5 notes p.26, L5-117" }
+];
+
+/* Importance weight used when drawing a test.
+   3   = POEQ-linked topic (star in the app)
+   2.5 = not a POEQ, but stressed in the handwritten notes (mandatory-systems table, radar equation)
+   2   = other course content */
+const HIGH_IMPORTANCE = [53, 54, 55, 100, 103, 104, 105];
+QUESTIONS.forEach(q => {
+  q.p = /^P/.test(q.t);
+  q.i = q.p ? 3 : (HIGH_IMPORTANCE.indexOf(q.id) >= 0 ? 2.5 : 2);
+});
+
+</script>
+<script>
+(function () {
+  'use strict';
+  const KEY = 'ynss-emf-qcm-v1';
+  const LET = 'ABCDE';
+  const EXAM_LINE = 0.4; // 6 / 15
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const app = $('#app');
+
+  const byId = {};
+  QUESTIONS.forEach(q => { byId[q.id] = q; });
+  const topicLabel = {};
+  TOPICS.forEach(t => { topicLabel[t.id] = t.label; });
+
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+
+  /* ---------- storage (per-viewer convenience only) ---------- */
+  let memFallback = null;
+  function loadStore() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) {
+        const d = JSON.parse(raw);
+        if (d && typeof d === 'object' && d.q && Array.isArray(d.tests)) return d;
+      }
+    } catch (e) { /* storage unavailable */ }
+    return memFallback || { tests: [], q: {} };
+  }
+  let store = loadStore();
+  function saveStore() {
+    memFallback = store;
+    try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* ignore */ }
+  }
+
+  /* ---------- helpers ---------- */
+  function shuffle(a) {
+    a = a.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  const seenOf = id => (store.q[id] && store.q[id].seen) || 0;
+  function weakIds() {
+    return QUESTIONS.filter(q => {
+      const r = store.q[q.id];
+      return r && (r.last === 'w' || r.last === 's');
+    }).map(q => q.id);
+  }
+  function pick(n, pool) {
+    let ids = pool === 'weak' ? weakIds() : (pool === 'poeq' ? QUESTIONS.filter(q => q.p).map(q => q.id) : []);
+    if (!ids.length) ids = QUESTIONS.map(q => q.id);
+    if (n >= ids.length) return shuffle(ids);
+    // weighted draw without replacement: weight = importance / (1 + times seen)
+    const keyed = ids.map(id => {
+      const w = (byId[id].i || 2) / (1 + seenOf(id));
+      return { id: id, key: Math.pow(Math.random(), 1 / w) };
+    });
+    keyed.sort((a, b) => b.key - a.key);
+    return shuffle(keyed.slice(0, n).map(x => x.id));
+  }
+  function grade(it) {
+    if (!it.sel.length) return 's';
+    const a = it.q.a.slice().sort((x, y) => x - y).join(',');
+    const b = it.sel.slice().sort((x, y) => x - y).join(',');
+    return a === b ? 'c' : 'w';
+  }
+  function show(html, focusSel) {
+    app.innerHTML = html;
+    window.scrollTo(0, 0);
+    if (focusSel) {
+      const el = $(focusSel);
+      if (el) { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }
+    }
+  }
+
+  /* ---------- state ---------- */
+  const settings = { n: 15, mode: 'exam', pool: 'all' };
+  let T = null;
+  let view = 'home';
+
+  /* ---------- HOME ---------- */
+  function pickHTML(name, val, on, title, sub, disabled) {
+    return '<label class="pick' + (on ? ' on' : '') + (disabled ? ' off' : '') + '">' +
+      '<input type="radio" name="' + name + '" value="' + val + '"' + (on ? ' checked' : '') + (disabled ? ' disabled' : '') + '>' +
+      '<b>' + title + '</b><small>' + sub + '</small></label>';
+  }
+
+  function home() {
+    view = 'home';
+    T = null;
+    const weak = weakIds().length;
+    if (settings.pool === 'weak' && !weak) settings.pool = 'all';
+    const tests = store.tests;
+    const best = tests.length ? Math.max.apply(null, tests.map(t => t.c / t.n)) : null;
+    const right = QUESTIONS.filter(q => store.q[q.id] && store.q[q.id].last === 'c').length;
+    const counts = {};
+    QUESTIONS.forEach(q => { counts[q.t] = (counts[q.t] || 0) + 1; });
+    const multi = QUESTIONS.filter(q => q.k === 'm').length;
+    const poeqN = QUESTIONS.filter(q => q.p).length;
+
+    const recent = tests.slice(-5).reverse().map(t => {
+      const d = new Date(t.t);
+      const when = isNaN(d) ? '' : d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+      return '<li><span>' + when + ' · ' + (t.mode === 'learn' ? 'learn' : 'exam') + '</span><span class="mono">' + t.c + '/' + t.n + '</span></li>';
+    }).join('');
+
+    show(
+      '<header class="mast"><div class="mast-text">' +
+        '<p class="eyebrow">YNSS · 66396 · EMF part</p>' +
+        '<h1 data-focus tabindex="-1">EMF <span>QCM</span> trainer</h1>' +
+        '<p class="lede">' + QUESTIONS.length + ' questions from the POEQ, the slides and your notes. <span class="pstar" aria-hidden="true">★</span> marks the ' + poeqN + ' questions linked to a POEQ. Every test draws a fresh random set, with shuffled options. The real exam: 15 questions, at least 6 correct.</p>' +
+      '</div><div class="ppi" aria-hidden="true"><div class="sweep"></div><i></i><i></i><i></i><i></i></div></header>' +
+
+      '<section class="card"><h2>New test</h2><p class="sub">Pick a length and a mode, then go.</p>' +
+        '<fieldset><legend>Questions</legend><div class="seg" data-group="n">' +
+          pickHTML('n', 15, settings.n === 15, '15', 'Like the exam') +
+          pickHTML('n', 30, settings.n === 30, '30', 'Longer drill') +
+          pickHTML('n', 60, settings.n === 60, '60', 'Marathon') +
+          pickHTML('n', QUESTIONS.length, settings.n === QUESTIONS.length, String(QUESTIONS.length), 'Whole bank') +
+        '</div></fieldset>' +
+        '<fieldset><legend>Mode</legend><div class="seg" data-group="mode">' +
+          pickHTML('mode', 'exam', settings.mode === 'exam', 'Exam', 'Corrections at the end') +
+          pickHTML('mode', 'learn', settings.mode === 'learn', 'Learn', 'Correction after each question') +
+        '</div></fieldset>' +
+        '<fieldset><legend>Questions drawn from</legend><div class="seg" data-group="pool">' +
+          pickHTML('pool', 'all', settings.pool === 'all', 'Everything', 'POEQ ★ topics weigh more, least-seen first') +
+          pickHTML('pool', 'poeq', settings.pool === 'poeq', '★ POEQ only', poeqN + ' POEQ-linked questions') +
+          pickHTML('pool', 'weak', settings.pool === 'weak', 'My weak spots', weak ? weak + ' question' + (weak > 1 ? 's' : '') + ' missed or skipped last time' : 'Unlocks after your first test', !weak) +
+        '</div></fieldset>' +
+        '<div class="row"><button class="btn" id="start">Start the test</button></div>' +
+      '</section>' +
+
+      '<section class="card"><h2>Your progress</h2><p class="sub">Saved in this browser only.</p>' +
+        '<div class="stats">' +
+          '<div class="stat"><span class="n">' + tests.length + '</span><span class="l">tests taken</span></div>' +
+          '<div class="stat"><span class="n">' + (best === null ? '–' : Math.round(best * 100) + '%') + '</span><span class="l">best score</span></div>' +
+          '<div class="stat"><span class="n">' + right + '/' + QUESTIONS.length + '</span><span class="l">right last time</span></div>' +
+        '</div>' +
+        (recent ? '<details class="topics" style="margin-top:14px"><summary>Recent tests</summary><ul class="tl">' + recent + '</ul></details>' : '') +
+        '<details class="topics" style="margin-top:10px"><summary>What is in the bank</summary><ul class="tl">' +
+          TOPICS.map(t => '<li><span>' + (/^P/.test(t.id) ? '<span class="pstar" aria-hidden="true">★</span>' : '') + esc(t.label) + '</span><span class="mono">' + (counts[t.id] || 0) + '</span></li>').join('') +
+        '</ul><p class="note">' + (QUESTIONS.length - multi) + ' single-answer and ' + multi + ' “select all that apply”. Scoring is all-or-nothing per question.</p></details>' +
+        (store.tests.length ? '<p class="note"><button class="btn link" id="reset">Reset my history</button></p>' : '') +
+      '</section>',
+      '[data-focus]'
+    );
+
+    $$('input[type=radio]').forEach(inp => inp.addEventListener('change', () => {
+      const g = inp.name;
+      settings[g] = g === 'n' ? +inp.value : inp.value;
+      $$('input[name=' + g + ']').forEach(x => x.closest('.pick').classList.toggle('on', x.checked));
+    }));
+    $('#start').addEventListener('click', () => startTest(pick(settings.n, settings.pool), settings.mode));
+    const rs = $('#reset');
+    if (rs) {
+      let armed = false, timer = null;
+      rs.addEventListener('click', () => {
+        if (!armed) {
+          armed = true;
+          rs.textContent = 'Click again to erase your history';
+          timer = setTimeout(() => { armed = false; rs.textContent = 'Reset my history'; }, 4000);
+        } else {
+          clearTimeout(timer);
+          store = { tests: [], q: {} };
+          saveStore();
+          home();
+        }
+      });
+    }
+  }
+
+  /* ---------- TEST ---------- */
+  function startTest(ids, mode) {
+    const qs = ids.map(id => {
+      const q = byId[id];
+      return { q: q, perm: shuffle(q.o.map((_, i) => i)), sel: [], checked: false, res: null };
+    });
+    T = { qs: qs, i: 0, mode: mode, n: qs.length };
+    renderQuiz('.qtext');
+  }
+
+  function optsHTML(it, revealed, name) {
+    const q = it.q, multi = q.k === 'm';
+    return '<ul class="opts" role="group" aria-labelledby="qt-' + name + '">' + it.perm.map((oi, pos) => {
+      const sel = it.sel.indexOf(oi) >= 0;
+      const corr = q.a.indexOf(oi) >= 0;
+      let cls = 'opt' + (multi ? ' k-m' : ''), key = LET[pos], tag = '';
+      if (revealed) {
+        if (corr && sel) { cls += ' ok'; key = '✓'; tag = 'Your answer ✓'; }
+        else if (corr) { cls += ' miss'; key = '✓'; tag = 'Missed'; }
+        else if (sel) { cls += ' no'; key = '✗'; tag = 'Your answer ✗'; }
+        else { cls += ' neutral'; }
+      } else if (sel) { cls += ' sel'; }
+      return '<li><label class="' + cls + '">' +
+        '<input type="' + (multi ? 'checkbox' : 'radio') + '" name="' + name + '" value="' + oi + '"' + (sel ? ' checked' : '') + (revealed ? ' disabled' : '') + '>' +
+        '<span class="key" aria-hidden="true">' + key + '</span>' +
+        '<span class="otxt">' + fmt(q.o[oi]) +
+        (revealed ? '<span class="why">' + (tag ? '<span class="tag">' + tag + ' · </span>' : '') + fmt(q.e[oi]) + '</span>' : '') +
+        '</span></label></li>';
+    }).join('') + '</ul>';
+  }
+
+  function starChip(q) {
+    return q.p ? '<span class="chip star" title="Linked to a POEQ (Potential Oral Exam Question)"><span aria-hidden="true">★</span> POEQ</span>' : '';
+  }
+
+  function typeChip(q) {
+    return q.k === 'm'
+      ? '<span class="chip type multi">Select ALL that apply</span>'
+      : '<span class="chip type">Single answer</span>';
+  }
+
+  function renderQuiz(focusSel) {
+    view = 'quiz';
+    const it = T.qs[T.i], q = it.q, multi = q.k === 'm';
+    const learn = T.mode === 'learn';
+    const revealed = learn && it.checked;
+    const last = T.i === T.n - 1;
+    const pct = Math.round((T.i / T.n) * 100);
+
+    let primary;
+    if (learn && !it.checked) primary = 'Check answer';
+    else primary = last ? 'See results' : 'Next';
+    if (!learn) primary = last ? 'Finish' : 'Next';
+    const skipLabel = learn ? 'I don’t know' : 'Skip';
+
+    show(
+      '<div class="qbar"><span class="pos">Question ' + (T.i + 1) + ' / ' + T.n + '</span>' +
+        '<button class="btn link" id="quit">Quit test</button></div>' +
+      '<div class="prog" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="' + T.n + '" aria-valuenow="' + T.i + '"><span style="width:' + pct + '%"></span></div>' +
+      '<section class="card">' +
+        '<div class="tags">' + typeChip(q) + starChip(q) + '<span class="chip">' + esc(topicLabel[q.t]) + '</span></div>' +
+        '<h2 class="qtext" id="qt-q" tabindex="-1">' + fmt(q.q) + '</h2>' +
+        optsHTML(it, revealed, 'q') +
+        (revealed ? '<p class="src">Source: ' + esc(q.s) + '</p>' : '') +
+        '<div class="actions"><div>' + (revealed ? '' : '<button class="btn ghost" id="skip">' + skipLabel + '</button>') + '</div>' +
+        '<button class="btn" id="go"' + (revealed || it.sel.length ? '' : ' disabled') + '>' + primary + '</button></div>' +
+      '</section>',
+      focusSel
+    );
+
+    const inputs = $$('.opts input');
+    const go = $('#go');
+    inputs.forEach(inp => inp.addEventListener('change', () => {
+      it.sel = inputs.filter(x => x.checked).map(x => +x.value);
+      inputs.forEach(x => x.closest('.opt').classList.toggle('sel', x.checked));
+      go.disabled = !it.sel.length;
+    }));
+
+    go.addEventListener('click', () => {
+      if (learn && !it.checked) {
+        it.checked = true;
+        it.res = grade(it);
+        renderQuiz('#go');
+        return;
+      }
+      if (!it.res) it.res = grade(it);
+      advance();
+    });
+    const skip = $('#skip');
+    if (skip) skip.addEventListener('click', () => {
+      it.sel = [];
+      it.res = 's';
+      if (learn) { it.checked = true; renderQuiz('#go'); }
+      else advance();
+    });
+
+    const quit = $('#quit');
+    let armed = false, timer = null;
+    quit.addEventListener('click', () => {
+      if (!armed) {
+        armed = true;
+        quit.textContent = 'Click again to quit (progress is lost)';
+        timer = setTimeout(() => { armed = false; quit.textContent = 'Quit test'; }, 4000);
+      } else { clearTimeout(timer); home(); }
+    });
+  }
+
+  function advance() {
+    if (T.i < T.n - 1) { T.i++; renderQuiz('.qtext'); }
+    else finish();
+  }
+
+  document.addEventListener('keydown', e => {
+    if (view !== 'quiz' || !T || e.ctrlKey || e.metaKey || e.altKey) return;
+    const it = T.qs[T.i];
+    const revealed = T.mode === 'learn' && it.checked;
+    const k = e.key.toLowerCase();
+    if (k === 'enter') {
+      if (e.target && e.target.tagName === 'BUTTON') return; // native click
+      const go = $('#go');
+      if (go && !go.disabled) { e.preventDefault(); go.click(); }
+      return;
+    }
+    if (revealed) return;
+    let pos = -1;
+    if (/^[1-5]$/.test(k)) pos = +k - 1;
+    else if (/^[a-e]$/.test(k)) pos = k.charCodeAt(0) - 97;
+    if (pos < 0) return;
+    const inputs = $$('.opts input');
+    const inp = inputs[pos];
+    if (!inp) return;
+    e.preventDefault();
+    if (it.q.k === 'm') inp.checked = !inp.checked; else inp.checked = true;
+    inp.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+
+  /* ---------- FINISH & RESULTS ---------- */
+  function finish() {
+    T.qs.forEach(it => { if (!it.res) it.res = grade(it); });
+    const c = T.qs.filter(x => x.res === 'c').length;
+    const w = T.qs.filter(x => x.res === 'w').length;
+    const s = T.qs.filter(x => x.res === 's').length;
+    T.qs.forEach(it => {
+      const r = store.q[it.q.id] || { seen: 0, ok: 0, last: null };
+      r.seen++;
+      if (it.res === 'c') r.ok++;
+      r.last = it.res;
+      store.q[it.q.id] = r;
+    });
+    store.tests.push({ t: Date.now(), n: T.n, c: c, w: w, s: s, mode: T.mode });
+    if (store.tests.length > 30) store.tests = store.tests.slice(-30);
+    saveStore();
+    result();
+  }
+
+  function result() {
+    view = 'result';
+    const n = T.n;
+    const c = T.qs.filter(x => x.res === 'c').length;
+    const w = T.qs.filter(x => x.res === 'w').length;
+    const s = T.qs.filter(x => x.res === 's').length;
+    const pct = c / n;
+    const above = pct >= EXAM_LINE;
+    const R = 60, C = 2 * Math.PI * R;
+    const ang = EXAM_LINE * 2 * Math.PI;
+    const tx1 = 75 + (R - 11) * Math.cos(ang), ty1 = 75 + (R - 11) * Math.sin(ang);
+    const tx2 = 75 + (R + 11) * Math.cos(ang), ty2 = 75 + (R + 11) * Math.sin(ang);
+
+    const topics = {};
+    T.qs.forEach(it => {
+      const t = topics[it.q.t] || (topics[it.q.t] = { n: 0, c: 0 });
+      t.n++; if (it.res === 'c') t.c++;
+    });
+    const bars = TOPICS.filter(t => topics[t.id]).map(t => {
+      const x = topics[t.id], p = x.c / x.n;
+      const cls = p < 0.5 ? 'weak' : p < 0.75 ? 'mid' : '';
+      return '<div class="bar ' + cls + '"><div class="top"><span>' + esc(t.label) + '</span><span class="mono">' + x.c + '/' + x.n + '</span></div>' +
+        '<div class="track"><span class="fill" style="width:' + Math.round(p * 100) + '%"></span></div></div>';
+    }).join('');
+
+    const order = { w: 0, s: 1, c: 2 };
+    const sorted = T.qs.map((it, idx) => ({ it: it, idx: idx })).sort((a, b) => order[a.it.res] - order[b.it.res] || a.idx - b.idx);
+    const review = sorted.map(o => {
+      const it = o.it, sym = it.res === 'c' ? '✓' : it.res === 'w' ? '✗' : '–';
+      return '<details class="rev"' + (it.res !== 'c' ? ' open' : '') + '><summary><span class="st ' + it.res + '" aria-label="' +
+        (it.res === 'c' ? 'Correct' : it.res === 'w' ? 'Wrong' : 'Skipped') + '">' + sym + '</span>' +
+        (it.q.p ? '<span class="pstar" role="img" aria-label="POEQ question">★</span>' : '') + '<span>' + fmt(it.q.q) + '</span></summary>' +
+        '<div class="body"><div class="tags">' + typeChip(it.q) + starChip(it.q) + '<span class="chip">' + esc(topicLabel[it.q.t]) + '</span></div>' +
+        optsHTML(it, true, 'r' + o.idx) + '<p class="src">Source: ' + esc(it.q.s) + '</p></div></details>';
+    }).join('');
+
+    const redo = T.qs.filter(x => x.res !== 'c').map(x => x.q.id);
+
+    show(
+      '<section class="card"><div class="score">' +
+        '<div class="ring" role="img" aria-label="Score ' + c + ' out of ' + n + '"><svg viewBox="0 0 150 150" aria-hidden="true">' +
+          '<circle cx="75" cy="75" r="' + R + '" fill="none" stroke="var(--line)" stroke-width="12"/>' +
+          '<circle cx="75" cy="75" r="' + R + '" fill="none" stroke="' + (above ? 'var(--good)' : 'var(--bad)') + '" stroke-width="12" stroke-linecap="butt" stroke-dasharray="' + (pct * C).toFixed(1) + ' ' + C.toFixed(1) + '"/>' +
+          '<line x1="' + tx1.toFixed(1) + '" y1="' + ty1.toFixed(1) + '" x2="' + tx2.toFixed(1) + '" y2="' + ty2.toFixed(1) + '" stroke="var(--ink)" stroke-width="3"/>' +
+        '</svg><div class="big">' + c + '/' + n + '<small>' + Math.round(pct * 100) + '%</small></div></div>' +
+        '<div style="flex:1 1 220px;min-width:0"><p class="verdict ' + (above ? 'up' : 'down') + '" data-focus tabindex="-1">' + (above ? '▲ Above the exam line' : '▼ Below the exam line') + '</p>' +
+        '<p class="sub" style="margin:0">The tick on the ring marks 40%, i.e. 6 correct out of 15. Format unknown: assume wrong answers may be penalised.</p></div>' +
+      '</div>' +
+      '<div class="stats" style="margin-top:18px">' +
+        '<div class="stat"><span class="n">' + c + '</span><span class="l">✓ correct</span></div>' +
+        '<div class="stat"><span class="n">' + w + '</span><span class="l">✗ wrong</span></div>' +
+        '<div class="stat"><span class="n">' + s + '</span><span class="l">– skipped</span></div>' +
+      '</div></section>' +
+
+      '<section class="card"><h2>By topic</h2><p class="sub">Red = under 50%. Orange = under 75%.</p><div class="bars">' + bars + '</div></section>' +
+
+      '<section class="card"><div class="row">' +
+        (redo.length ? '<button class="btn" id="retry">Retry my mistakes (' + redo.length + ')</button>' : '') +
+        '<button class="btn' + (redo.length ? ' ghost' : '') + '" id="again">New test</button>' +
+        '<button class="btn ghost" id="home">Home</button>' +
+      '</div></section>' +
+
+      '<h2 style="margin:24px 0 10px;font-size:26px">Review</h2>' + review,
+      '[data-focus]'
+    );
+
+    const mode = T.mode;
+    const rt = $('#retry');
+    if (rt) rt.addEventListener('click', () => startTest(shuffle(redo), mode));
+    $('#again').addEventListener('click', () => startTest(pick(settings.n, settings.pool), settings.mode));
+    $('#home').addEventListener('click', home);
+  }
+
+  home();
+})();
+
+</script>
+</body>
+</html>
