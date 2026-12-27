@@ -2,7 +2,7 @@
 
 Practice quiz for the **Electromagnetic Fields (EMF)** part of *Yacht Navigation Support Systems* (course 66396, Master Yacht Design, University of Genoa).
 
-- 90 multiple-choice questions, drawn 15 / 30 / 60 / all at random, options shuffled.
+- 90 multiple-choice questions in the exam format: **3 options, exactly one correct**. Drawn 15 / 30 / 60 / all at random, options shuffled.
 - ★ marks the 51 questions linked to a **POEQ** (Potential Oral Exam Question). A "★ POEQ only" mode drills just those.
 - Exam mode (corrections at the end) or learn mode (correction after each question).
 - Weighted draw: POEQ topics first, then what the handwritten notes stress, least-seen questions favoured.
@@ -25,9 +25,9 @@ Source lives in `src/`:
 Question format (`src/data.js`):
 
 ```js
-{ id: 1, t: "P1", k: "s",          // t = topic id, k = 's' single / 'm' multiple answer
+{ id: 1, t: "P1", k: "s",          // t = topic id, k = 's' (single answer, the exam format)
   q: "Question text with **bold**",
-  o: ["option A", "option B", ...],  // 4 or 5 options (shuffled when displayed)
+  o: ["option A", "option B", "option C"],  // exactly 3 options (shuffled when displayed)
   a: [0],                            // indexes of the correct option(s)
   e: ["why A", "why B", ...],        // one explanation per option
   s: "L1-26" }                       // source slide / notes

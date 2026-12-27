@@ -142,7 +142,7 @@
         (recent ? '<details class="topics" style="margin-top:14px"><summary>Recent tests</summary><ul class="tl">' + recent + '</ul></details>' : '') +
         '<details class="topics" style="margin-top:10px"><summary>What is in the bank</summary><ul class="tl">' +
           TOPICS.map(t => '<li><span>' + (/^P/.test(t.id) ? '<span class="pstar" aria-hidden="true">★</span>' : '') + esc(t.label) + '</span><span class="mono">' + (counts[t.id] || 0) + '</span></li>').join('') +
-        '</ul><p class="note">' + (QUESTIONS.length - multi) + ' single-answer and ' + multi + ' “select all that apply”. Scoring is all-or-nothing per question.</p></details>' +
+        '</ul><p class="note">Exam format: every question has 3 options and exactly one correct answer.' + (multi ? ' (' + multi + ' questions allow several answers.)' : '') + '</p></details>' +
         (store.tests.length ? '<p class="note"><button class="btn link" id="reset">Reset my history</button></p>' : '') +
       '</section>' +
       '<p class="note">Unofficial practice material, written from the course slides and class notes. Answers may contain mistakes: when in doubt, trust the slides.</p>',
@@ -211,7 +211,7 @@
   function typeChip(q) {
     return q.k === 'm'
       ? '<span class="chip type multi">Select ALL that apply</span>'
-      : '<span class="chip type">Single answer</span>';
+      : '<span class="chip type">3 options · 1 correct</span>';
   }
 
   function renderQuiz(focusSel) {
